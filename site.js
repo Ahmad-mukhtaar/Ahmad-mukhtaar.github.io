@@ -99,7 +99,7 @@
   }
   $("#replay").onclick=replay;
   $(".brand").onclick=()=>{
-    if(!paused&&!reduced.matches)$(".portrait svg").animate([{transform:"rotate(0)"},{transform:"rotate(360deg)"}],{duration:1400,easing:"ease-in-out"});
+    if(!paused&&!reduced.matches)$(".portrait > svg").animate([{transform:"rotate(0)"},{transform:"rotate(360deg)"}],{duration:1400,easing:"ease-in-out"});
   };
   const date=new Date(),month=date.getMonth()+1,day=date.getDate();
   const symbol=month===3&&day===14?"π":month===1&&day===1?"✧":month===5&&day===1?"✦":month===12||month<=2?"·":"";
@@ -116,7 +116,17 @@
   let index=0,paused=root.classList.contains("still"),progress=paused ? .72 : 0;
   let frame=0,last=0,dragging=false,visible=true;
   const count=studies.panels.length;
-  function draw(){studies.draw(canvas,index,progress);}
+  const seek=$("#seek");
+  function draw(){
+    seek.value=Math.round(progress*1000);
+    seek.setAttribute("aria-valuetext",Math.round(progress*100)+"%");
+    studies.draw(canvas,index,progress);
+  }
+  seek.oninput=()=>{
+    if(!paused)motion(true);
+    progress=Number(seek.value)/1000;
+    draw();
+  };
   function select(i){
     index=(i+count)%count;
     if(!paused && !reduced.matches)canvas.animate([{opacity:.18},{opacity:1}],{duration:380});
@@ -140,7 +150,7 @@
   function schedule(){
     cancelAnimationFrame(frame);
     last=0;
-    if(!paused&&!document.hidden&&visible&&!dragging)frame=requestAnimationFrame(tick);
+    if(!$("#earth").open&&!paused&&!document.hidden&&visible&&!dragging)frame=requestAnimationFrame(tick);
   }
   function motion(stop){
     paused=stop;
@@ -153,6 +163,7 @@
   pause.onclick=()=>{motion(!paused);prefs.save("paused",String(paused));};
   reduced.addEventListener("change",()=>motion(reduced.matches||prefs.read("paused")==="true"));
   document.addEventListener("visibilitychange",schedule);
+  document.addEventListener("earthchange",schedule);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();}).observe(canvas);
   new ResizeObserver(draw).observe(canvas);
   $("#prev").onclick=()=>select(index-1);
@@ -182,15 +193,17 @@
   dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
   document.addEventListener("keydown",e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
-    if(e.key.toLowerCase()==="e")zoom();
+    if(e.target===seek)return;
+    if(figure.contains(e.target)&&e.key.toLowerCase()==="e")zoom();
     if(dialog.open||figure.contains(e.target)){
       if(e.key==="ArrowLeft")select(index-1);
       if(e.key==="ArrowRight")select(index+1);
     }
   });
-  $(".portrait").onclick=e=>{if(e.detail===3){select(count-1);zoom();}};
+  $(".portrait").onclick=e=>{if(e.detail===3&&!e.target.closest("button")){select(count-1);zoom();}};
   root.classList.add("ready");
   expand.setAttribute("aria-keyshortcuts","E");
   figure.hidden=false;
   select(0);updateTheme();motion(paused);shuffle();replay();
 })();
+

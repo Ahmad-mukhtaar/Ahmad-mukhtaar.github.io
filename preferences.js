@@ -15,7 +15,7 @@ if (reduced.matches || prefs.read("paused") === "true") root.classList.add("stil
 // Preserve old language bookmarks. Explicit links and shared URLs take priority.
 const requested = new URLSearchParams(location.search).get("lang");
 if (requested === "fi" && root.lang === "en") location.replace("fi/");
-if (requested === "en" && root.lang === "fi") location.replace("../");
+if (requested === "en" && root.lang === "fi") location.replace("../?lang=en");
 if (!requested && root.lang === "en" && prefs.read("language") === "fi" && !location.hash) {
   location.replace("fi/");
 }
@@ -24,3 +24,4 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click",()=>prefs.save("language",link.lang));
   }
 });
+

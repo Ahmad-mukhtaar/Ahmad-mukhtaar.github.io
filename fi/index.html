@@ -21,10 +21,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ahmad Awan","url":"https://ahmadawan.com/","jobTitle":"Statistician","sameAs":["https://github.com/Ahmad-mukhtaar","https://www.linkedin.com/in/ahmadmukhtaar/"]}</script>
   <link rel="icon" href="../mark.svg">
-  <script src="../preferences.js"></script>
-  <link rel="stylesheet" href="../styles.css?v=portrait2">
-  <script defer src="../studies.js"></script>
-  <script defer src="../site.js"></script>
+  <script src="../preferences.js?v=orbit1"></script>
+  <link rel="stylesheet" href="../styles.css?v=orbit1">
+  <script defer src="../studies.js?v=orbit1"></script>
+  <script defer src="../site.js?v=orbit1"></script>
+  <script defer src="../orbit.js"></script>
 </head>
 <body>
 <header>
@@ -57,16 +58,16 @@
           </div>
         </figcaption>
         <canvas width="840" height="260" role="img"></canvas>
+        <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Animaation eteneminen">
       </figure>
     </div>
   </section>
   <div class="portrait">
     <svg viewBox="0 0 440 530" aria-hidden="true">
-      <g transform="rotate(-27 220 265)">
-        <ellipse cx="220" cy="265" rx="196" ry="244"/>
-        <ellipse cx="220" cy="265" rx="173" ry="216"/>
-        <ellipse cx="220" cy="265" rx="150" ry="187"/>
-        <g class="orbit"><path d="M24 265A196 244 0 0 1 220 21"/><circle cx="220" cy="21" r="3.6"/></g>
+      <g transform="rotate(-36 220 265)">
+        <ellipse cx="220" cy="265" rx="241" ry="153"/>
+        <ellipse cx="220" cy="265" rx="246" ry="169" stroke-dasharray="2 6"/>
+        <ellipse cx="220" cy="265" rx="257" ry="209" transform="rotate(-36 220 265)"/>
       </g>
     </svg>
     <picture>
@@ -74,6 +75,8 @@
       <img width="1098" height="1433" src="../portrait-vappu.png" alt="Lyijykynämuotokuva Ahmad Awanista ylioppilaslakissa" draggable="false">
     </picture>
     <span id="season" aria-hidden="true"></span>
+    <button hidden id="satellite" aria-label="Tutki maapalloa" title="Tutki maapalloa"><canvas aria-hidden="true" width="216" height="216"></canvas></button>
+    <button hidden id="explore">Tutki maapalloa <span aria-hidden="true">↗</span></button>
   </div>
 </main>
 <footer>
@@ -85,5 +88,29 @@
   <button id="replay" title="Toista esittely" aria-label="Toista esittely"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
 </footer>
 <dialog aria-labelledby="name"></dialog>
+<dialog id="earth" aria-labelledby="earth-title">
+  <div class="earth-layout">
+    <div class="earth-head">
+      <div><small>Kiertoratasimulaatio</small><h2 id="earth-title">Maan havainnointi</h2></div>
+      <button id="leave" aria-label="Sulje" autofocus>×</button>
+    </div>
+    <div class="stage">
+      <canvas id="globe" tabindex="0" role="img" aria-describedby="hint" aria-label="Pyöritettävä maapallo, satelliitti ja tutkan kuvausalue"></canvas>
+    </div>
+    <div class="earth-foot">
+      <div class="readout"><span>550 km</span><span>97.6°</span><span id="period"></span><span id="coords"></span></div>
+      <div class="actions">
+        <button id="run"></button>
+        <button id="follow" aria-pressed="true">Seuraa</button>
+        <button id="radar" aria-pressed="true">Tutka</button>
+        <button id="speed">120×</button>
+      </div>
+      <input id="time" type="range" min="0" max="1000" value="0" aria-label="Sijainti kiertoradalla">
+      <p id="hint">Pyöritä vetämällä tai nuolinäppäimillä. Kultainen viiva näyttää radan maanpinnalla. Tutkakeila on havainnollistava.</p>
+      <small>Kartta · Natural Earth</small>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
+

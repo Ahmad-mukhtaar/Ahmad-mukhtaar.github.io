@@ -23,7 +23,7 @@ const studies = (() => {
   const means = [1,2,4,8,16,32].map(n=>list(1200,()=>
     list(n,random).reduce((a,b)=>a+b)/n));
   // Fourth order Runge-Kutta integration of the Lorenz equations.
-  function flow([x,y,z]) { return [10*(y-x),x*(28-z)-y-z,x*y-8*z/3]; }
+  function flow([x,y,z]) { return [10*(y-x),x*(28-z)-y,x*y-8*z/3]; }
   const step = (a,b,h)=>a.map((v,i)=>v+h*b[i]);
   let state=[1,1,1];
   const attractor=list(5100,()=>{
@@ -60,6 +60,41 @@ const studies = (() => {
     ctx.globalAlpha=1;
     stroke([[10,115],[410,115]],line);
   }
+  // One synthetic river delta, shared by the optical and radar renderings.
+  // Stylized scattering and speckle, independent of the mathematical samples.
+  let pair;
+  function landscape(){
+    const width=840,height=260;
+    const plates=[0,1].map(()=>{
+      const sheet=document.createElement("canvas");
+      sheet.width=width;sheet.height=height;
+      const pen=sheet.getContext("2d");
+      return {sheet,pen,pixels:pen.createImageData(width,height)};
+    });
+    let state=4312;
+    const noise=()=> (state=state*16807%2147483647)/2147483647;
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const u=x*.89+y*.45,v=y*.89-x*.45;
+      const river=y-129-63*sin(x*.016)-15*sin(x*.039);
+      const water=Math.abs(river)<15+6*sin(x*.03)||Math.abs(river+88*sin(x*.009))<5||x<55+24*cos(y*.027);
+      const town=!water&&((x-470)**2+(y-107)**2<7200||(x-211)**2+(y-205)**2<3800);
+      const road=Math.abs(v%42)<2||Math.abs(u%53)<2;
+      const parcel=sin(Math.floor(u/53)*91+Math.floor(v/42)*23);
+      const grain=noise()*23;
+      const optical=water?[41,81,91]:road?[185,169,131]:town?[161,152,134]:
+        [106+parcel*33,126+parcel*18,77+parcel*12];
+      const intensity=water?13:road?49:town?172:85+parcel*24;
+      const echo=clamp(intensity*sqrt(-Math.log(noise()))/255)*255;
+      const at=(y*width+x)*4;
+      for(let k=0;k<3;k++){
+        plates[0].pixels.data[at+k]=optical[k]+grain;
+        plates[1].pixels.data[at+k]=echo;
+      }
+      for(const plate of plates)plate.pixels.data[at+3]=255;
+    }
+    for(const plate of plates)plate.pen.putImageData(plate.pixels,0,0);
+    return plates.map(p=>p.sheet);
+  }
   const panels=[
     ["Fourier series","Fourier-sarja","Rotating vectors trace a partial sum of a square wave.","Pyörivät vektorit piirtävät kanttiaallon osasumman.",t=>{
       const phase=t*tau*3;
@@ -76,6 +111,14 @@ const studies = (() => {
       stroke([[x,y],[155,y]],gold);
       stroke(list(256,i=>[155+i,wave(phase-i*.046)]),ink,1.7);
       dot(155,y,3.2,gold);
+    }],
+    ["Optical / SAR · simulation","Optinen / SAR · simulaatio","A simulated radar scan reveals bright buildings and dark water. Drag to compare.","Simuloidussa tutkakuvassa rakennukset erottuvat kirkkaina ja vesi tummana. Vertaa vetämällä.",t=>{
+      if(!pair)pair=landscape();
+      ctx.drawImage(pair[0],0,0,420,130);
+      const x=420*t;
+      if(x>0)ctx.drawImage(pair[1],0,0,2*x,260,0,0,x,130);
+      stroke([[x,0],[x,130]],"#ffdb87",2);
+      dot(x,65,4,"#fff4d6");
     }],
     ["Bayesian updating","Bayes-päättely","A normal prior narrows as observations arrive.","Normaalijakautunut priori tarkentuu havaintojen myötä.",t=>{
       const n=t*16,mu=(210+278*n)/(1+n),sd=76/sqrt(1+n);
@@ -151,6 +194,25 @@ const studies = (() => {
         stroke([-1,1].map(s=>[210+s*r*cos(angle),65+s*r*sin(angle)]),gold,1.65);
       }
     }],
+    ["Solar rotation","Auringon pyöriminen","Illustrative sunspots rotate faster near the equator.","Havainnollistavat auringonpilkut kiertävät nopeammin päiväntasaajalla.",t=>{
+      const r=59;
+      ctx.save();ctx.translate(210,65);
+      const g=ctx.createRadialGradient(0,0,0,0,0,r);
+      g.addColorStop(0,"#ffe5ac");g.addColorStop(.85,"#e8ae58");g.addColorStop(1,"#b86e30");
+      dot(0,0,r,g);
+      for(const lat of [-.6,-.3,0,.3,.6]){
+        const a=r*cos(lat);
+        stroke([[-a,r*sin(lat)],[a,r*sin(lat)]],"#95522f",.7,.35);
+      }
+      for(const [lat,phase] of [[-.27,0],[.5,2],[-.44,4],[.21,5],[.07,1.3]]){
+        const lon=phase+tau*t*(1-.18*sin(lat)**2);
+        if(cos(lon)<=0)continue;
+        ctx.save();ctx.translate(r*cos(lat)*sin(lon),r*sin(lat));ctx.scale(cos(lon),1);
+        dot(0,0,4,"#ae6930");dot(0,0,2.4,"#59391f");dot(5,2,1.4,"#744128");
+        ctx.restore();
+      }
+      ctx.restore();
+    }],
     ["Lorenz attractor","Lorenzin attraktori","A trajectory in the Lorenz system, projected onto the x–z plane.","Lorenzin systeemin rata xz-tasolla.",t=>{
       const end=800+Math.floor(t*4200);
       stroke(attractor.slice(0,end),ink,.65,.59);
@@ -174,3 +236,4 @@ const studies = (() => {
     }
   };
 })();
+
