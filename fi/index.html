@@ -14,15 +14,15 @@
   <meta property="og:url" content="https://ahmadawan.com/fi/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ahmad Awan — Tilastotieteilijä ja datatieteilijä">
-  <meta property="og:description" content="Ahmad Awan, tilastotieteilijä ja datatieteilijä. Tutustu todennäköisyyteen ja epävarmuuteen matemaattisten animaatioiden avulla.">
-  <meta property="og:image" content="https://ahmadawan.com/share.jpg">
+  <meta property="og:description" content="Jossain järjestyksen ja satunnaisuuden välissä. Pidän matematiikasta, filosofiasta ja siitä, miltä Maa näyttää vähän kauempaa.">
+  <meta property="og:image" content="https://ahmadawan.com/share.jpg?v=personal1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ahmad Awan","url":"https://ahmadawan.com/","jobTitle":"Statistician","sameAs":["https://github.com/Ahmad-mukhtaar","https://www.linkedin.com/in/ahmadmukhtaar/"]}</script>
   <link rel="icon" href="../mark.svg">
   <script src="../preferences.js?v=orbit1"></script>
-  <link rel="stylesheet" href="../styles.css?v=craft1">
+  <link rel="stylesheet" href="../styles.css?v=personal1">
   <script defer src="../studies.js?v=studies12"></script>
   <script defer src="../site.js?v=notes1"></script>
   <script defer src="../orbit.js?v=craft1"></script>
@@ -32,8 +32,8 @@
 <header id="top">
   <span class="brand">Ahmad.</span>
   <nav aria-label="Päänavigointi">
-    <a class="motto" href="#notes">Aina utelias. ↓</a>
-    <a class="sar-link" href="#sar">Optinen / SAR ↓</a>
+    <a class="motto" href="#notes">Hieman sattumaa ↓</a>
+    <a class="sar-link" href="#sar">Kaksi tapaa nähdä Maa ↓</a>
     <a lang="en" href="../">English</a>
     <a lang="fi" href="../fi/" aria-current="page">Suomi</a>
     <button id="theme" title="Tumma teema" aria-label="Tumma teema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a9 9 0 1 0 1 13A9 9 0 0 1 18 5Z"/></svg></button>
@@ -43,9 +43,9 @@
   <section class="intro">
     <h1>Moi. <em>Mä oon Ahmad.</em></h1>
     <p class="lead">Jossain järjestyksen ja satunnaisuuden välissä.</p>
-    <p class="job">Tilastotieteilijä · Datatieteilijä</p>
+    <p class="personal">Pidän matematiikasta, filosofiasta ja siitä, miltä Maa näyttää vähän kauempaa.</p>
     <div class="links">
-      <a href="https://www.linkedin.com/in/ahmadmukhtaar/" target="_blank" rel="noopener noreferrer">Ota yhteyttä LinkedInissä <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/ahmadmukhtaar/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/Ahmad-mukhtaar" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
     <div id="slot">
@@ -78,17 +78,17 @@
     </picture>
     <span id="season" aria-hidden="true"></span>
     <button hidden id="satellite" aria-label="Tutki maapalloa" title="Tutki maapalloa"><canvas aria-hidden="true" width="480" height="480"></canvas></button>
-    <button hidden id="explore">Tutki maapalloa <span aria-hidden="true">↗</span></button>
+    <button hidden id="explore">Maisema ylhäältä <span aria-hidden="true">↗</span></button>
   </div>
 </main>
 <section id="sar" tabindex="-1" aria-labelledby="sar-title">
   <div class="sar-heading">
-    <h2 id="sar-title">Optinen / SAR</h2>
+    <h2 id="sar-title">Kaksi tapaa nähdä Maa</h2>
     <a href="#top">Takaisin ylös ↑</a>
   </div>
   <div class="sar-bar">
     <span>Optinen</span>
-    <button id="sweep" type="button">Käynnistä pyyhkäisy</button>
+    <button id="sweep" type="button">Näytä ero</button>
     <span>SAR</span>
   </div>
   <div id="comparison">
@@ -101,18 +101,19 @@
 </section>
 <footer id="notes">
   <div class="note-nav" role="group" aria-label="Selaa kokoelmaa">
-    <button id="sayings" aria-pressed="true">Sitaatit</button>
+    <button id="sayings" aria-pressed="true">Muistamisen arvoisia sanoja</button>
     <button id="facts" aria-pressed="false">Tiesitkö?</button>
-    <button id="stats" aria-pressed="false">Lukuja</button>
+    <button id="stats" aria-pressed="false">Numeroina</button>
   </div>
   <div id="entry" aria-live="polite" aria-atomic="true">
     <strong id="metric"></strong>
     <p>“Ei oppi ojaan kaada.”</p>
     <a href="https://conlexis-23.it.helsinki.fi/kaataa/" target="_blank" rel="noopener noreferrer">Suomalainen sananlasku ↗</a>
   </div>
-  <details id="math" hidden><summary>Näytä lasku</summary><p></p></details>
+  <details id="math" hidden><summary>Miksi näin?</summary><p></p></details>
   <button id="shuffle" title="Uusi sitaatti" aria-label="Uusi sitaatti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-5c2-3 3-3 7-3m-3-3 3 3-3 3"/></svg></button>
   <button id="replay" title="Toista esittely" aria-label="Toista esittely"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+  <p class="signoff">Tilastollisesti katsoen on kiva, että poikkesit.</p>
 </footer>
 <dialog aria-labelledby="name"></dialog>
 <dialog id="earth" aria-labelledby="earth-title">
