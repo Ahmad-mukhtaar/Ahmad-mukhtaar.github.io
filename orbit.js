@@ -14,36 +14,77 @@
     if(fill){ctx.fillStyle=color;ctx.fill();}
     else {ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
   }
-  // Original spacecraft model. Project the six faces of each solid in depth order.
-  function craft(ctx,x,y,size,angle,roll){
-    ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(size/100,size/100);
-    const faces=[];
-    const project=p=>tilt(spin(p,.21),roll);
-    function box(cx,cy,cz,w,h,d,palette){
-      const pts=Array.from({length:8},(_,i)=>project([cx+(i&1?w:-w)/2,cy+(i&2?h:-h)/2,cz+(i&4?d:-d)/2]));
-      [[0,1,3,2],[4,5,7,6],[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6]].forEach((indices,j)=>{
-        const p=indices.map(k=>pts[k]);
-        faces.push({z:p.reduce((s,v)=>s+v[2],0)/4,p,color:palette[j>>1]});
-      });
+  // Orthographic model in body coordinates. The near faces stay visible
+  // throughout the small attitude changes, so paint them back to front.
+  function craft(c,x,y,size,angle,pitch){
+    const yaw=.32+.14*sin(2*angle),cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch);
+    function point(a,b,d){return [a*cy+d*sy,b*cp+(a*sy-d*cy)*sp];}
+    c.save();c.translate(x,y);c.rotate(angle);c.scale(size/120,size/120);
+    c.lineJoin="round";
+    function plane(a,b,d,paint){
+      c.save();c.transform(cy,sy*sp,0,cp,...point(a,b,d));paint();c.restore();
     }
-    const gold=["#e5b763","#986732","#b37d40"],frame=["#d9ddd9","#72868e","#405661"];
-    box(0,0,0,84,3,3,frame);
-    for(const sign of [-1,1]){
-      box(sign*31,0,0,30,23,2,frame);
-      for(let i=0;i<4;i++)for(let j=-1;j<=1;j++){
-        box(sign*(20.5+i*7),j*7,1.5,6.6,6.4,.6,["#295275","#254362","#152f45"]);
+    function gradient(x1,y1,x2,y2,colors){
+      const g=c.createLinearGradient(x1,y1,x2,y2);
+      colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));
+      return g;
+    }
+    function rect(a,b,w,h,color){c.fillStyle=color;c.fillRect(a,b,w,h);}
+    function plate(a,b,d,w,h,depth,paint){
+      const at=(u,v,z)=>point(a+u,b+v,d+z);
+      path(c,[at(0,0,-depth),at(0,h,-depth),at(0,h,0),at(0,0,0)],"#57636b",1,true);
+      path(c,[at(0,h,-depth),at(w,h,-depth),at(w,h,0),at(0,h,0)],"#192535",1,true);
+      plane(a,b,d,paint);
+    }
+    const foil=()=>gradient(0,0,24,16,["#805022","#ffe690","#be7226","#ffdb76","#94511e"]);
+    const edge="#e6ebeb";
+    // Twin split solar wings with a moving specular reflection.
+    plane(0,0,-3,()=>{rect(-27,-9,54,4,"#596371");rect(-27,-9,54,1.3,edge);});
+    for(const side of [-1,1]){
+      const start=side===1?19:-57;
+      for(let j=0;j<2;j++){
+        const a=start+19.5*j;
+        plate(a,-21,0,18.5,26,2,()=>{
+          rect(0,0,18.5,26,gradient(0,0,18,26,[edge,"#8aabb9","#d4dfe2"]));
+          const glint=65*sin(4*pitch)-a;
+          rect(.85,.85,16.8,24.3,gradient(glint-33,0,glint+28,20,
+            ["#101e38","#193866","#4b88ad","#193e75","#14243c"]));
+          for(let k=1;k<4;k++)rect(1,k*6.4,16.5,.52,"#b5d5e0bb");
+          rect(9,1,.6,24,"#cedcebca");
+          rect(1,1,16.5,.45,"#e3f7ff");
+        });
       }
+      plane(side*16,-7,0,()=>rect(-1.6,-3,3.2,6,"#d39840"));
     }
-    box(0,0,0,24,24,18,gold);
-    box(0,0,10,16,16,3,frame);
-    box(0,0,13,10,10,4,["#345063","#152f45","#739099"]);
-    box(0,14,0,4,10,4,frame);
-    for(let i=-2;i<=2;i++)box(i*8,21,0,7.8,9,3,gold);
-    for(const face of faces.sort((a,b)=>a.z-b.z)){
-      path(ctx,face.p,face.color,1,true);
-      path(ctx,[...face.p,face.p[0]],"#172e3b",.48);
+    // Braced deployable array, with a separate metallic rim and module seams.
+    for(const side of [-1,1]){
+      const brace=[point(side*8,6,-5),point(side*28,22,-4)];
+      path(c,brace,"#263442",2.5);path(c,brace,"#cfdae2",1.25);
     }
-    ctx.restore();
+    plate(-36,18,2,72,13,3,()=>{
+      rect(0,0,72,13,"#523a26");
+      rect(0,0,72,1.2,"#fff1c8");
+      for(let i=0;i<6;i++){
+        const a=i*12+.6;
+        rect(a,1.2,10.8,10.8,gradient(a,0,a+10,12,["#fff0ab","#d69a45","#986025"]));
+        for(let j=1;j<5;j++)rect(a+.4,1.2+j*2.15,10,.35,"#79501c");
+        rect(a+.3,1.2,.7,10,"#fff0bb");
+      }
+    });
+    plate(-8,6,6,16,13,6,()=>{rect(0,0,16,13,"#59697b");rect(3,0,10,12,"#bac4c6");});
+    plate(-13,-16,11,26,26,19,()=>{
+      rect(0,0,26,26,foil());
+      path(c,[[0,0],[9,4],[4,13],[0,20]],"#fff2c3ad",1,true);
+      path(c,[[25,2],[18,18],[26,25]],"#7d441caa",1,true);
+      for(const p of [1,23])rect(p,0,1.3,26,edge);
+      for(const p of [2,21])rect(0,p,26,1,"#77512d");
+    });
+    plate(-8,-11,14,16,15,3,()=>{
+      rect(0,0,16,15,gradient(0,0,14,15,["#fff","#8b9aa6","#eeeee4"]));
+      rect(2,2,12,11,"#334655");
+      for(let j=0;j<3;j++)rect(3,3+j*3,10,1,"#96a5ac");
+    });
+    c.restore();
   }
   const sat=$("#satellite"),mini=sat.querySelector("canvas").getContext("2d");
   const modal=$("#earth"),globe=$("#globe"),ctx=globe.getContext("2d");
@@ -56,8 +97,10 @@
     const behind=sin(angle)<0 && !hover;
     sat.style.opacity=behind?clamp((Math.hypot(x/180,y/245)-.88)*6,0,1):1;
     sat.style.pointerEvents=Number(sat.style.opacity)<.25?"none":"auto";
-    mini.clearRect(0,0,216,216);
-    craft(mini,108,108,hover?203:184,-.66+.22*sin(angle),.64+.26*cos(angle));
+    const width=mini.canvas.width;
+    mini.clearRect(0,0,width,width);
+    const depth=sin(angle);
+    craft(mini,width/2,width/2,width*(.91+.045*depth),-.63+.14*depth,.51+.16*cos(angle));
   }
   function hold(value){hover=value;miniature(0);schedule();}
   sat.onpointerenter=e=>{if(e.pointerType==="mouse")hold(true);};
@@ -235,7 +278,7 @@
       }
       const future=screen(position(time+1)),now=screen(p);
       const bearing=atan2(future[1]-now[1],future[0]-now[0]);
-      craft(ctx,satellite[0],satellite[1],clamp(r*.24,32,78),bearing+PI/2,.67);
+      craft(ctx,satellite[0],satellite[1],clamp(r*.25,34,78),bearing+PI/2,.67);
     }
     $("#coords").textContent=(Math.abs(lat/rad)).toFixed(1)+"°"+(lat>=0?"N":"S")+"  "+Math.abs(lon/rad).toFixed(1)+"°"+(lon>=0?"E":"W");
     if(time>orbitStart+period)orbitStart=Math.floor(time/period)*period;
