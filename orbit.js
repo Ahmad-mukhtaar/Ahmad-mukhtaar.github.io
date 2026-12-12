@@ -178,7 +178,7 @@
       globe.width=Math.round(w*dpr);globe.height=Math.round(h*dpr);
     }
     const p=position(time),[lon,lat]=coordinates(p);
-    if(tracking){longitude=lon-.48;latitude=clamp(lat-.19,-1.47,1.47);}
+    if(tracking){longitude=lon-.78;latitude=clamp(lat-.29,-1.47,1.47);}
     const r=Math.min(w,h)*.395;
     ctx.setTransform(dpr,0,0,dpr,w*dpr/2,h*dpr/2);
     ctx.clearRect(-w/2,-h/2,w,h);
@@ -205,6 +205,23 @@
     ctx.setLineDash([4,4]);
     trace(i=>position(time+i*period/360),"#ffca74",1.65);ctx.setLineDash([]);
     const satellite=screen(scale(p,orbitalRadius));
+    if(radar){
+      // A fading swath follows the same side-looking geometry in the rotating frame.
+      const edge=(dt,a)=>{
+        const normal=spin(tilt([0,0,1],inclination),.44-(time+dt)*rotation);
+        return screen(add(scale(position(time+dt),cos(a)),scale(normal,sin(a))));
+      };
+      for(let j=40;j>0;j--){
+        const start=-j*20, end=start+21;
+        const strip=[edge(start,.04),edge(start,.11),edge(end,.11),edge(end,.04)];
+        if(strip.every(v=>v[2]>0)){
+          ctx.globalAlpha=.72*(1-j/41);
+          path(ctx,strip,"#ffbe53",1,true);
+          path(ctx,[strip[0],strip[3]],"#fff2ac",1);
+        }
+      }
+      ctx.globalAlpha=1;
+    }
     if(visible(satellite)){
       if(radar){
         const normal=spin(tilt([0,0,1],inclination),.44-time*rotation);
@@ -218,7 +235,7 @@
       }
       const future=screen(position(time+1)),now=screen(p);
       const bearing=atan2(future[1]-now[1],future[0]-now[0]);
-      craft(ctx,satellite[0],satellite[1],clamp(r*.28,42,88),bearing+PI/2,.67);
+      craft(ctx,satellite[0],satellite[1],clamp(r*.24,32,78),bearing+PI/2,.67);
     }
     $("#coords").textContent=(Math.abs(lat/rad)).toFixed(1)+"°"+(lat>=0?"N":"S")+"  "+Math.abs(lon/rad).toFixed(1)+"°"+(lon>=0?"E":"W");
     if(time>orbitStart+period)orbitStart=Math.floor(time/period)*period;
