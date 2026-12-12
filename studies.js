@@ -222,6 +222,7 @@ const studies = (() => {
   ];
   return {
     panels,
+    landscapePair(){return pair || (pair=landscape());},
     draw(canvas,index,t) {
       const ratio=Math.min(3,devicePixelRatio||1);
       const w=round(canvas.clientWidth*ratio);
@@ -236,4 +237,3 @@ const studies = (() => {
     }
   };
 })();
-
