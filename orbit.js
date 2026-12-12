@@ -89,12 +89,12 @@
   const sat=$("#satellite"),mini=sat.querySelector("canvas").getContext("2d");
   const modal=$("#earth"),globe=$("#globe"),ctx=globe.getContext("2d");
   const baseURL=new URL(".",document.currentScript.src);
-  let angle=.08,hover=false,portraitVisible=true;
+  let angle=.08,portraitVisible=true;
   function miniature(dt){
-    if(!hover&&!root.classList.contains("still"))angle+=dt*tau/44;
+    if(!root.classList.contains("still"))angle+=dt*tau/44;
     const [x,y]=spin([241*cos(angle),153*sin(angle),0],-36*rad);
     sat.style.left=(50+x/4.4)+"%";sat.style.top=(50+y/5.3)+"%";
-    const behind=sin(angle)<0 && !hover;
+    const behind=sin(angle)<0 && !sat.matches(":focus-visible");
     sat.style.opacity=behind?clamp((Math.hypot(x/180,y/245)-.88)*6,0,1):1;
     sat.style.pointerEvents=Number(sat.style.opacity)<.25?"none":"auto";
     const width=mini.canvas.width;
@@ -102,10 +102,8 @@
     const depth=sin(angle);
     craft(mini,width/2,width/2,width*(.91+.045*depth),-.63+.14*depth,.51+.16*cos(angle));
   }
-  function hold(value){hover=value;miniature(0);schedule();}
-  sat.onpointerenter=e=>{if(e.pointerType==="mouse")hold(true);};
-  sat.onpointerleave=()=>hold(sat.matches(":focus-visible"));
-  sat.onfocus=()=>hold(true);sat.onblur=()=>hold(false);
+  // Keyboard focus keeps the craft visible without stopping its orbit.
+  sat.onfocus=sat.onblur=()=>miniature(0);
   // A circular two-body orbit in an Earth-fixed frame. Distances in km, time in seconds.
   const radius=6371,altitude=550,inclination=97.6*rad,rotation=tau/86164;
   const meanMotion=sqrt(398600.4418/(radius+altitude)**3),period=tau/meanMotion;
@@ -296,7 +294,7 @@
   }
   function schedule(){
     cancelAnimationFrame(frame);last=performance.now();
-    if(!document.hidden&&(modal.open?running:portraitVisible&&!root.classList.contains("still")&&!hover)){
+    if(!document.hidden&&(modal.open?running:portraitVisible&&!root.classList.contains("still"))){
       frame=requestAnimationFrame(tick);
     }
   }
