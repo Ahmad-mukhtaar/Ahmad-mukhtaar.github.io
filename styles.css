@@ -20,7 +20,7 @@ body::before {
 }
 header,nav,footer,.links,figcaption,.controls {display:flex;align-items:center}
 header {justify-content:space-between}
-.brand {font:28px var(--serif);letter-spacing:-.06em;cursor:default}
+.brand {border-radius:10px}
 nav {gap:18px;font-size:13px}
 .motto {color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-right:16px}
 a,button {color:inherit;text-decoration:none;transition:color .2s,background .2s}
@@ -57,13 +57,13 @@ dialog #name {font-size:clamp(20px,3vw,34px)}
 .portrait {position:relative;width:min(96%,54vh,540px);justify-self:center;aspect-ratio:44/53;isolation:auto}
 .portrait svg {position:absolute;overflow:visible;width:100%;height:100%;fill:none;stroke:var(--line);stroke-width:1.1}
 picture {position:absolute;inset:0;isolation:auto;mix-blend-mode:multiply;display:flex;align-items:center;justify-content:center}
-img {width:94%;height:100%;max-height:100%;object-fit:contain;transition:transform .4s}
+.portrait img {width:94%;height:100%;max-height:100%;object-fit:contain;transition:transform .4s}
 [data-theme=dark] picture {
   mix-blend-mode:normal;
   background:#e4e0d4;
   clip-path:ellipse(41% 47% at 50% 50%);
 }
-[data-theme=dark] img {mix-blend-mode:multiply}
+[data-theme=dark] .portrait img {mix-blend-mode:multiply}
 @media(hover:hover) {.portrait:hover img {transform:translateY(-3px)}}
 #season {position:absolute;inset:0;pointer-events:none}
 #season i {position:absolute;color:var(--gold);font:italic 16px var(--serif);animation:float 7s ease-in-out infinite alternate}
@@ -84,8 +84,7 @@ footer {gap:12px;border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:849px) {
   body {padding:12px clamp(18px,5vw,36px) 18px;max-width:600px}
   nav {gap:13px}
-  .brand {font-size:24px}
-  .motto {display:none}
+  nav .motto {font:inherit;letter-spacing:normal;text-transform:none;margin:0}
   main {grid-template-columns:100%;gap:16px;padding:16px 0}
   .portrait {grid-row:1;width:clamp(140px,22svh,240px)}
   .intro {justify-self:center;max-width:none}
@@ -198,7 +197,6 @@ nav .sar-link {color:var(--accent);font-weight:600;white-space:nowrap;margin-rig
 @media(max-width:370px){
   header {flex-wrap:wrap}
   nav {gap:6px}
-  .brand {font-size:21px}
   #theme {width:30px}
   .sar-bar span {font-size:10px}
 }
@@ -237,7 +235,9 @@ nav .sar-link {color:var(--accent);font-weight:600;white-space:nowrap;margin-rig
 @media(max-width:600px){
   header {flex-wrap:wrap}
   nav {display:contents}
-  nav .sar-link {order:4;flex:0 0 100%;line-height:35px}
+  nav .motto,nav .sar-link {order:4;line-height:1.3;min-height:44px;display:flex;align-items:center;flex:1 1 0;text-wrap:balance}
+  nav .sar-link {justify-content:flex-end;text-align:right}
+  header::after {content:"";order:3;flex-basis:100%}
   .brand {margin-right:auto}
   header {column-gap:13px}
   #notes {grid-template-columns:1fr auto auto;gap:8px}
