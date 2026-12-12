@@ -22,9 +22,9 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ahmad Awan","url":"https://ahmadawan.com/","jobTitle":"Statistician","sameAs":["https://github.com/Ahmad-mukhtaar","https://www.linkedin.com/in/ahmadmukhtaar/"]}</script>
   <link rel="icon" href="../mark.svg">
   <script src="../preferences.js?v=orbit1"></script>
-  <link rel="stylesheet" href="../styles.css?v=sar1">
+  <link rel="stylesheet" href="../styles.css?v=notes1">
   <script defer src="../studies.js?v=sar1"></script>
-  <script defer src="../site.js?v=orbit1"></script>
+  <script defer src="../site.js?v=notes1"></script>
   <script defer src="../orbit.js?v=2"></script>
   <script defer src="../comparison.js"></script>
 </head>
@@ -32,7 +32,7 @@
 <header id="top">
   <span class="brand">Ahmad.</span>
   <nav aria-label="Päänavigointi">
-    <span class="motto">Aina utelias.</span>
+    <a class="motto" href="#notes">Aina utelias. ↓</a>
     <a class="sar-link" href="#sar">Optinen / SAR ↓</a>
     <a lang="en" href="../">English</a>
     <a lang="fi" href="../fi/" aria-current="page">Suomi</a>
@@ -99,11 +99,18 @@
   </div>
   <p id="sar-note">Vertaa saman jokilaakson simuloitua optista kuvaa ja tutkakuvaa (SAR) vetämällä jakajaa. Tutkakuvassa tyyni vesi näkyy tummana ja rakennetut alueet kirkkaina.</p>
 </section>
-<footer>
-  <blockquote aria-live="polite">
+<footer id="notes">
+  <div class="note-nav" role="group" aria-label="Selaa kokoelmaa">
+    <button id="sayings" aria-pressed="true">Sitaatit</button>
+    <button id="facts" aria-pressed="false">Tiesitkö?</button>
+    <button id="stats" aria-pressed="false">Lukuja</button>
+  </div>
+  <div id="entry" aria-live="polite" aria-atomic="true">
+    <strong id="metric"></strong>
     <p>“Ei oppi ojaan kaada.”</p>
     <a href="https://conlexis-23.it.helsinki.fi/kaataa/" target="_blank" rel="noopener noreferrer">Suomalainen sananlasku ↗</a>
-  </blockquote>
+  </div>
+  <details id="math" hidden><summary>Näytä lasku</summary><p></p></details>
   <button id="shuffle" title="Uusi sitaatti" aria-label="Uusi sitaatti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-5c2-3 3-3 7-3m-3-3 3 3-3 3"/></svg></button>
   <button id="replay" title="Toista esittely" aria-label="Toista esittely"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
 </footer>
