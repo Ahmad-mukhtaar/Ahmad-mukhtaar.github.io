@@ -112,14 +112,6 @@ const studies = (() => {
       stroke(list(256,i=>[155+i,wave(phase-i*.046)]),ink,1.7);
       dot(155,y,3.2,gold);
     }],
-    ["Optical / SAR · simulation","Optinen / SAR · simulaatio","A simulated radar scan reveals bright buildings and dark water. Drag to compare.","Simuloidussa tutkakuvassa rakennukset erottuvat kirkkaina ja vesi tummana. Vertaa vetämällä.",t=>{
-      if(!pair)pair=landscape();
-      ctx.drawImage(pair[0],0,0,420,130);
-      const x=420*t;
-      if(x>0)ctx.drawImage(pair[1],0,0,2*x,260,0,0,x,130);
-      stroke([[x,0],[x,130]],"#ffdb87",2);
-      dot(x,65,4,"#fff4d6");
-    }],
     ["Bayesian updating","Bayes-päättely","A normal prior narrows as observations arrive.","Normaalijakautunut priori tarkentuu havaintojen myötä.",t=>{
       const n=t*16,mu=(210+278*n)/(1+n),sd=76/sqrt(1+n);
       stroke([[10,116],[410,116]],line);
