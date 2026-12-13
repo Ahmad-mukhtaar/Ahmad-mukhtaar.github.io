@@ -23,11 +23,11 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ahmad Awan","url":"https://ahmadawan.com/","jobTitle":"Statistician","sameAs":["https://github.com/Ahmad-mukhtaar","https://www.linkedin.com/in/ahmadmukhtaar/"]}</script>
   <link rel="icon" href="favicon.ico?v=tughra1" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" type="image/png" sizes="64x64" href="tughra.png?v=1">
-  <script src="preferences.js?v=orbit1"></script>
-  <link rel="stylesheet" href="styles.css?v=clean1">
+  <script src="preferences.js?v=motion2"></script>
+  <link rel="stylesheet" href="styles.css?v=motion2">
   <script defer src="studies.js?v=studies12"></script>
-  <script defer src="site.js?v=clean1"></script>
-  <script defer src="orbit.js?v=craft2"></script>
+  <script defer src="site.js?v=motion2"></script>
+  <script defer src="orbit.js?v=motion2"></script>
   <script defer src="comparison.js"></script>
 </head>
 <body>
@@ -55,7 +55,7 @@
           <span id="number"></span><span id="name"></span>
           <div class="controls">
             <button id="prev" title="Previous animation" aria-label="Previous animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button id="pause" title="Pause motion" aria-label="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+            <button id="pause" title="Pause animation" aria-label="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
             <button id="next" title="Next animation" aria-label="Next animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button id="expand" title="Expand animation" aria-label="Expand animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
           </div>
@@ -79,7 +79,10 @@
     </picture>
     <span id="season" aria-hidden="true"></span>
     <button hidden id="satellite" aria-label="Explore Earth in 3D" title="Explore Earth in 3D"><canvas aria-hidden="true" width="480" height="480"></canvas></button>
-    <button hidden id="explore">A view from above <span aria-hidden="true">↗</span></button>
+    <div class="orbit-controls">
+      <button hidden id="explore">A view from above <span aria-hidden="true">↗</span></button>
+      <button hidden id="orbit-toggle" type="button"></button>
+    </div>
   </div>
 </main>
 <section id="sar" tabindex="-1" aria-labelledby="sar-title">

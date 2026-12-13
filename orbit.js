@@ -89,12 +89,12 @@
   const sat=$("#satellite"),mini=sat.querySelector("canvas").getContext("2d");
   const modal=$("#earth"),globe=$("#globe"),ctx=globe.getContext("2d");
   const baseURL=new URL(".",document.currentScript.src);
-  let angle=.08,portraitVisible=true;
+  let angle=.08,portraitVisible=true,orbitPaused=reduced.matches;
   function miniature(dt){
-    if(!root.classList.contains("still"))angle+=dt*tau/44;
+    if(!orbitPaused)angle+=dt*tau/30;
     const [x,y]=spin([241*cos(angle),153*sin(angle),0],-36*rad);
     sat.style.left=(50+x/4.4)+"%";sat.style.top=(50+y/5.3)+"%";
-    const behind=sin(angle)<0 && !sat.matches(":focus-visible");
+    const behind=!orbitPaused && sin(angle)<0 && !sat.matches(":focus-visible");
     sat.style.opacity=behind?clamp((Math.hypot(x/180,y/245)-.88)*6,0,1):1;
     sat.style.pointerEvents=Number(sat.style.opacity)<.25?"none":"auto";
     const width=mini.canvas.width;
@@ -294,7 +294,7 @@
   }
   function schedule(){
     cancelAnimationFrame(frame);last=performance.now();
-    if(!document.hidden&&(modal.open?running:portraitVisible&&!root.classList.contains("still"))){
+    if(!document.hidden&&(modal.open?running:portraitVisible&&!orbitPaused)){
       frame=requestAnimationFrame(tick);
     }
   }
@@ -308,7 +308,7 @@
     if(modal.open)return;
     loadLand();modal.showModal();
     document.dispatchEvent(new Event("earthchange"));
-    play(!root.classList.contains("still")&&!reduced.matches);render();
+    play(!reduced.matches);render();
   }
   sat.onclick=$("#explore").onclick=openEarth;
   $("#leave").onclick=()=>modal.close();
@@ -339,11 +339,24 @@
     const v={ArrowUp:[0,.12],ArrowDown:[0,-.12],ArrowLeft:[-.12,0],ArrowRight:[.12,0]}[e.key];
     if(v){e.preventDefault();rotate(...v);}
   };
-  reduced.addEventListener("change",()=>{if(reduced.matches)play(false);});
+  const orbitToggle=$("#orbit-toggle");
+  function pauseOrbit(stop){
+    orbitPaused=stop;
+    const label=stop?tr("Resume orbit","Jatka kiertoa"):tr("Pause orbit","Keskeytä kierto");
+    orbitToggle.title=label;
+    orbitToggle.setAttribute("aria-label",label);
+    orbitToggle.textContent=stop?"▶":"Ⅱ";
+    miniature(0);
+    schedule();
+  }
+  orbitToggle.onclick=()=>pauseOrbit(!orbitPaused);
+  reduced.addEventListener("change",()=>{
+    if(reduced.matches)play(false);
+    pauseOrbit(reduced.matches);
+  });
   new ResizeObserver(render).observe(globe);
-  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:["class"]});
   new IntersectionObserver(([entry])=>{portraitVisible=entry.isIntersecting;schedule();}).observe($(".portrait"));
   document.addEventListener("visibilitychange",schedule);
-  sat.hidden=$("#explore").hidden=false;
-  miniature(0);schedule();
+  sat.hidden=$("#explore").hidden=orbitToggle.hidden=false;
+  pauseOrbit(orbitPaused);
 })();

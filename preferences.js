@@ -11,7 +11,11 @@ function setTheme() {
   root.dataset.theme = prefs.read("theme") || (darkSystem.matches ? "dark" : "light");
 }
 setTheme();
-if (reduced.matches || prefs.read("paused") === "true") root.classList.add("still");
+function applyMotionPreference() {
+  root.classList.toggle("still", reduced.matches);
+}
+applyMotionPreference();
+reduced.addEventListener("change", applyMotionPreference);
 // Preserve old language bookmarks. Explicit links and shared URLs take priority.
 const requested = new URLSearchParams(location.search).get("lang");
 if (requested === "fi" && root.lang === "en") location.replace("fi/");

@@ -112,7 +112,7 @@
     $("#math").hidden=!math;
     $("#math").open=false;
     $("#math p").textContent=math||"";
-    if(!paused&&!reduced.matches)entry.animate([{opacity:.3},{opacity:1}],{duration:380});
+    if(!reduced.matches)entry.animate([{opacity:.3},{opacity:1}],{duration:380});
   }
   function choose(kind){
     category=kind;
@@ -130,7 +130,7 @@
   $("#shuffle").onclick=shuffle;
   $("#entry p").onclick=shuffle;
   function replay(){
-    if(paused||reduced.matches)return;
+    if(reduced.matches)return;
     for(const node of [$(".intro"),$(".portrait")]){
       node.animate([{opacity:.2,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:650,easing:"ease-out"});
     }
@@ -158,8 +158,14 @@
     seek.setAttribute("aria-valuetext",Math.round(progress*100)+"%");
     studies.draw(canvas,index,progress);
   }
+  seek.onpointerdown=e=>{
+    seek.setPointerCapture(e.pointerId);
+    dragging=true;
+    schedule();
+  };
+  seek.onlostpointercapture=()=>{dragging=false;schedule();};
   seek.oninput=()=>{
-    if(!paused)motion(true);
+    // Seeking changes the playhead without changing the user's playback choice.
     progress=Number(seek.value)/1000;
     draw();
   };
@@ -190,14 +196,13 @@
   }
   function motion(stop){
     paused=stop;
-    root.classList.toggle("still",paused);
-    $("#replay").hidden=paused;
+    $("#replay").hidden=reduced.matches;
     if(stop)icon(pause,tr("Play animation","Käynnistä animaatio"),"M7 4l12 8-12 8Z");
-    else icon(pause,tr("Pause motion","Pysäytä liike"),"M9 5v14M15 5v14");
+    else icon(pause,tr("Pause animation","Keskeytä animaatio"),"M9 5v14M15 5v14");
     schedule();
   }
-  pause.onclick=()=>{motion(!paused);prefs.save("paused",String(paused));};
-  reduced.addEventListener("change",()=>motion(reduced.matches||prefs.read("paused")==="true"));
+  pause.onclick=()=>motion(!paused);
+  reduced.addEventListener("change",()=>motion(reduced.matches));
   document.addEventListener("visibilitychange",schedule);
   document.addEventListener("earthchange",schedule);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();}).observe(canvas);
