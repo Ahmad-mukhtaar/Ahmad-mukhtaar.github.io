@@ -134,11 +134,9 @@
     for(const node of [$(".intro"),$(".portrait")]){
       node.animate([{opacity:.2,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:650,easing:"ease-out"});
     }
+    $(".portrait > svg").animate([{transform:"rotate(0)"},{transform:"rotate(360deg)"}],{duration:1400,easing:"ease-in-out"});
   }
   $("#replay").onclick=replay;
-  $(".brand").onclick=()=>{
-    if(!paused&&!reduced.matches)$(".portrait > svg").animate([{transform:"rotate(0)"},{transform:"rotate(360deg)"}],{duration:1400,easing:"ease-in-out"});
-  };
   const date=new Date(),month=date.getMonth()+1,day=date.getDate();
   const symbol=month===3&&day===14?"π":month===1&&day===1?"✧":month===5&&day===1?"✦":month===12||month<=2?"·":"";
   if(symbol){
