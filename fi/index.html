@@ -24,10 +24,10 @@
   <link rel="icon" type="image/png" sizes="64x64" href="../tughra.png?v=1">
   <script src="../preferences.js?v=motion2"></script>
   <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=atlas1">
+  <link rel="stylesheet" href="../styles.css?v=pass1">
   <script defer src="../studies.js?v=atlas1"></script>
   <script defer src="../site.js?v=atlas1"></script>
-  <script defer src="../orbit.js?v=atlas1"></script>
+  <script defer src="../orbit.js?v=pass1"></script>
   <script defer src="../comparison.js"></script>
 </head>
 <body>
@@ -47,6 +47,7 @@
     <p class="lead">Jossain järjestyksen ja sattuman välissä.</p>
     <p class="personal">Pidän matematiikasta, filosofiasta ja siitä, miltä Maa näyttää vähän kauempaa.</p>
     <div class="links">
+      <a href="/awan-observatory/">Awan Observatory <svg class="external" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
       <a href="https://github.com/Ahmad-mukhtaar" target="_blank" rel="noopener noreferrer">GitHub <svg class="external" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
       <a href="https://www.linkedin.com/in/ahmadmukhtaar/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="external" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
@@ -104,7 +105,8 @@
     <div class="sky-foot">
       <a href="/awan-observatory/">Awan Observatory <svg class="external" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
       <div class="views">
-        <span aria-live="polite" id="location">Eurooppa</span>
+        <button id="flight" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+        <span id="location">Eurooppa</span>
         <button id="west" aria-label="Edellinen näkymä">←</button>
         <button id="east" aria-label="Seuraava näkymä">→</button>
       </div>

@@ -86,25 +86,101 @@
     });
     c.restore();
   }
-  // The regional plates are static illustrations, separate from the timed simulation.
+  // Illustrative passes over the three regional plates. The interactive
+  // simulator below has its own clock and orbital elements.
   const plate=$(".planet img"), arc=$(".planet canvas").getContext("2d");
   const regions=[["europe","Europe","Eurooppa"],["asia","South Asia","Etelä-Aasia"],["america","North America","Pohjois-Amerikka"]];
-  const assets=new URL(".",plate.src);
-  let region=0;
-  function changeRegion(delta){
-    region=(region+delta+regions.length)%regions.length;
-    const [file,en,fi]=regions[region];
-    plate.src=new URL(file+".webp",assets).href;
+  const assets=new URL(".",plate.src),flight=$("#flight");
+  let region=0,pending=0,request=0,passVisible=false,passPaused=reduced.matches;
+  let previousPlate;
+  async function changeRegion(delta){
+    const id=++request;
+    pending=(pending+delta+regions.length)%regions.length;
+    const target=pending;
+    const [file,en,fi]=regions[target];
+    const next=new Image();
+    next.src=new URL(file+".webp",assets).href;
+    try{await next.decode();}catch{if(id===request)pending=region;return;}
+    if(id!==request)return;
+    previousPlate?.remove();
+    if(!reduced.matches&&!passPaused){
+      const old=plate.cloneNode();
+      old.alt="";
+      old.loading="eager";
+      plate.after(old);
+      previousPlate=old;
+      const fade=old.animate([{opacity:1},{opacity:0}],{duration:850,easing:"ease-in-out"});
+      fade.onfinish=()=>old.remove();
+    }
+    region=target;
+    plate.src=next.src;
     $("#location").textContent=tr(en,fi);
   }
   $("#west").onclick=()=>changeRegion(-1);
   $("#east").onclick=()=>changeRegion(1);
-  arc.save();
-  arc.translate(550,550);arc.rotate(.55);
-  arc.beginPath();arc.ellipse(0,0,610,264,0,.44,3.83);
-  arc.strokeStyle="#ffcf83c4";arc.lineWidth=1.6;arc.stroke();
-  arc.restore();
-  craft(arc,154,209,152,.43,.6);
+
+  // Orthographic projection of a tilted circle. Show the near-side pass
+  // and a short stretch beyond each limb, then cut to the next region.
+  const trackRadius=560, rise=68, limb=.41, duration=16;
+  const span=PI+2*limb;
+  const sprite=document.createElement("canvas");
+  sprite.width=sprite.height=208;
+  const model=sprite.getContext("2d");
+  let elapsed=3.1;
+  function drawPass(){
+    const phase=elapsed/duration*span-limb;
+    const x=-trackRadius*cos(phase),y=rise*sin(phase);
+    const depth=sin(phase),bearing=atan2(rise*cos(phase),trackRadius*sin(phase));
+    const alpha=clamp(Math.min(elapsed,duration-elapsed)/1.35,0,1);
+    arc.clearRect(0,0,1100,1100);
+    arc.save();
+    arc.translate(550,550);
+    arc.rotate(.61);
+    function segment(a,b,stroke,width){
+      arc.beginPath();
+      arc.ellipse(0,0,trackRadius,rise,0,PI-a,PI-b,true);
+      arc.strokeStyle=stroke;
+      arc.lineWidth=width;
+      arc.stroke();
+    }
+    segment(-limb,PI+limb,"#ffdd9b88",1.7);
+    arc.globalAlpha=alpha;
+    const tail=Math.max(-limb,phase-.75);
+    const streak=arc.createLinearGradient(-trackRadius*cos(tail),rise*sin(tail),x,y);
+    streak.addColorStop(0,"#ffcf8300");
+    streak.addColorStop(1,"#ffdc95");
+    segment(tail,phase,streak,3);
+    const size=120+36*depth;
+    const attitude=bearing*.48-.16;
+    // Composite the shadow once for the whole craft, not for each panel.
+    model.clearRect(0,0,208,208);
+    craft(model,104,104,size,attitude,.54+.23*cos(phase));
+    arc.shadowColor="#020a1f99";arc.shadowBlur=6;arc.shadowOffsetY=3;
+    arc.drawImage(sprite,x-104,y-104);
+    arc.restore();
+  }
+  function advancePass(dt){
+    const before=elapsed;
+    elapsed+=dt;
+    if(before<duration-.45&&elapsed>=duration-.45)changeRegion(1);
+    if(elapsed>=duration)elapsed-=duration;
+    drawPass();
+  }
+  function pausePass(stop){
+    passPaused=stop;
+    if(stop){
+      ++request;
+      pending=region;
+      previousPlate?.remove();
+    }
+    const label=stop?tr("Play satellite passes","Käynnistä ylilennot"):tr("Pause satellite passes","Keskeytä ylilennot");
+    flight.title=label;
+    flight.setAttribute("aria-label",label);
+    flight.querySelector("path").setAttribute("d",stop?"M7 4l12 8-12 8Z":"M9 5v14M15 5v14");
+    drawPass();
+    schedule();
+  }
+  flight.onclick=()=>pausePass(!passPaused);
 
   const sat=$("#satellite"),mini=sat.querySelector("canvas").getContext("2d");
   const modal=$("#earth"),globe=$("#globe"),ctx=globe.getContext("2d");
@@ -308,13 +384,17 @@
     if(dt>=(modal.open&&software?1/15:1/30)){
       last=now;
       if(modal.open){time+=rate*Math.min(.12,dt);render();}
-      else miniature(Math.min(.12,dt));
+      else {
+        if(portraitVisible&&!orbitPaused)miniature(Math.min(.12,dt));
+        if(passVisible&&!passPaused)advancePass(Math.min(.12,dt));
+      }
     }
     frame=requestAnimationFrame(tick);
   }
   function schedule(){
     cancelAnimationFrame(frame);last=performance.now();
-    if(!document.hidden&&(modal.open?running:portraitVisible&&!orbitPaused)){
+    const active=(portraitVisible&&!orbitPaused)||(passVisible&&!passPaused);
+    if(!document.hidden&&(modal.open?running:active)){
       frame=requestAnimationFrame(tick);
     }
   }
@@ -373,10 +453,18 @@
   reduced.addEventListener("change",()=>{
     if(reduced.matches)play(false);
     pauseOrbit(reduced.matches);
+    if(reduced.matches)elapsed=3.1;
+    pausePass(reduced.matches);
   });
+  new IntersectionObserver(([entry])=>{
+    passVisible=entry.isIntersecting;
+    schedule();
+  }).observe(arc.canvas);
   new ResizeObserver(render).observe(globe);
   new IntersectionObserver(([entry])=>{portraitVisible=entry.isIntersecting;schedule();}).observe($(".portrait"));
   document.addEventListener("visibilitychange",schedule);
   sat.hidden=$("#explore").hidden=orbitToggle.hidden=false;
+  flight.hidden=false;
+  pausePass(passPaused);
   pauseOrbit(orbitPaused);
 })();

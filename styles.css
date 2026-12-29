@@ -37,8 +37,8 @@ h1 span,.links {color:var(--accent)}
 h2 {font-size:clamp(32px,4vw,54px);text-wrap:balance}
 .lead {font-size:clamp(18px,2.1vw,27px);line-height:1.24;letter-spacing:-.025em;margin:1.3vw 0 0;text-wrap:balance}
 .personal {color:var(--muted);max-width:24em;font-size:clamp(15px,1.65vw,20px);margin:1.3vw 0 0;text-wrap:pretty}
-.links {gap:28px;font-size:clamp(15px,1.55vw,18px);font-weight:500;margin-top:1.8vw}
-.links a {min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.links {flex-wrap:wrap;gap:0 clamp(16px,2vw,28px);font-size:clamp(15px,1.55vw,18px);font-weight:500;margin-top:1.8vw}
+.links a {white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;gap:7px}
 .external {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.45;vertical-align:-.1em}
 .portrait {position:relative;width:min(32vw,42vh,410px);justify-self:center;aspect-ratio:44/53;margin:22px 0}
 .portrait > svg {position:absolute;overflow:visible;width:100%;height:100%;fill:none;stroke:var(--accent);opacity:.48;stroke-width:1}
@@ -97,7 +97,9 @@ dialog .controls {margin-left:auto}
 .sky-foot::after {content:"";position:absolute;top:0;width:100%;border-top:1px solid #ffffff38}
 .views button {font:24px system-ui;color:var(--accent)}
 .views button:hover {background:#233043}
-#location {margin-right:14px}
+#flight {margin-right:12px}
+#flight svg {width:20px}
+#location {min-width:12ch;text-align:center;margin-right:8px}
 #earth {background:#0b171b;color:#f7f2df;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;--gold:#edbf77;--line:#36484b;--muted:#c0cfcb}
 .earth-layout {height:100%;display:grid;grid-template-rows:auto minmax(200px,1fr) auto;padding:clamp(15px,3vw,40px);background:radial-gradient(ellipse at center,#153139,#091316 76%)}
 .earth-head,.readout,.actions {display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -205,7 +207,8 @@ body:has(#earth[open]) {overflow:hidden}
   h1 {font-size:min(14.4vw,76px)}
   .lead {font-size:clamp(17px,4.8vw,23px);margin-top:5px}
   .personal {font-size:15px;margin-top:10px;max-width:30em}
-  .links {margin-top:6px;gap:22px}
+  .links {margin-top:6px;column-gap:clamp(10px,4vw,22px);font-size:clamp(13px,3.8vw,15px)}
+  .links a {gap:4px}
   .portrait {width:clamp(170px,41vw,222px);margin:10px 0 24px}
   #orbit-toggle {right:-20%;bottom:-10px}
   #slot figure {display:block;padding:8px 0 10px}
@@ -224,7 +227,7 @@ body:has(#earth[open]) {overflow:hidden}
   .planet {position:relative;top:auto;right:auto;transform:none;width:min(96vw,460px);align-self:center;margin:10px 0 -14%}
   .sky-foot {font-size:14px;flex-wrap:wrap;gap:6px;background:#060e19}
   .sky-foot::before {background:#060e19}
-  #location {margin-right:4px}
+  #location {margin-right:4px;min-width:0}
   #sar {padding-block:36px}
   #notes {padding-top:30px}
   .note-nav button {font-size:clamp(13px,3.55vw,15px)}
@@ -234,19 +237,24 @@ body:has(#earth[open]) {overflow:hidden}
   #name {overflow-wrap:anywhere}
   .picker {min-height:52px}
 }
+@media(max-width:530px) {
+  .sky-foot {display:grid;grid-template-columns:1fr;gap:0;padding:6px 0 12px}
+  .views {grid-row:1}
+  #flight {margin-left:-12px;margin-right:4px}
+  #location {margin-right:auto}
+}
 @media(max-width:420px) {
   :root {--width:90vw}
   nav {gap:2px}
   :lang(fi) nav {font-size:13px}
   .language {min-width:36px}
   .brand img {width:42px}
-  .sky-foot {display:grid;grid-template-columns:1fr}
-  .views {grid-row:1}
-  #location {margin-right:auto}
   #name {font-size:20px}
   .controls button {width:39px}
 }
 @media(max-width:355px) {
+  .links {column-gap:10px}
+  .links a {gap:2px}
   .controls button {width:36px}
   #name {font-size:18px;overflow-wrap:anywhere}
   .personal {font-size:14px}
