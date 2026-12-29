@@ -1,0 +1,16 @@
+Earth views
+-----------
+These are simulated orthographic views with illustrative lighting, clouds
+and city lights. They do not represent current weather or satellite passes.
+Rendered from the day, night and cloud textures in the three-globe examples.
+https://github.com/vasturiano/three-globe/tree/master/example
+https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg
+https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg
+https://cdn.jsdelivr.net/npm/three-globe/example/clouds/clouds.png
+
+Typography
+----------
+Archivo and Newsreader, Latin variable fonts via Fontsource. The original
+copyright statements and SIL Open Font Licenses are included alongside them.
+https://fontsource.org/fonts/archivo
+https://fontsource.org/fonts/newsreader

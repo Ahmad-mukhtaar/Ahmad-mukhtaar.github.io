@@ -26,12 +26,12 @@ const studies = (() => {
   function flow([x,y,z]) { return [10*(y-x),x*(28-z)-y,x*y-8*z/3]; }
   const step = (a,b,h)=>a.map((v,i)=>v+h*b[i]);
   let state=[1,1,1];
-  const attractor=list(5100,()=>{
+  const attractor=list(12100,()=>{
     const a=flow(state),b=flow(step(state,a,.005)),c=flow(step(state,b,.005)),d=flow(step(state,c,.01));
     state=state.map((x,i)=>x+.01*(a[i]+2*b[i]+2*c[i]+d[i])/6);
-    return [210+state[0]*3,123-state[2]*2.36];
+    return state;
   }).slice(100);
-  let ctx,ink,gold,line;
+  let ctx,ink,gold,line,rotation;
   function stroke(points,color=ink,width=1,opacity=1) {
     ctx.beginPath();
     for(const [x,y] of points) ctx.lineTo(x,y);
@@ -205,17 +205,29 @@ const studies = (() => {
       }
       ctx.restore();
     }],
-    ["Lorenz attractor","Lorenzin attraktori","A trajectory in the Lorenz system, projected onto the x–z plane.","Lorenzin systeemin rata xz-tasolla.",t=>{
-      const end=800+Math.floor(t*4200);
-      stroke(attractor.slice(0,end),ink,.65,.59);
-      stroke(attractor.slice(end-100,end),gold,1.5);
-      dot(...attractor[end-1],2.5,gold);
+    ["Lorenz attractor","Lorenzin attraktori","A rotating projection of the Lorenz system.","Lorenzin systeemin kierrettävä projektio.",t=>{
+      // Rotate the viewing direction about z without changing the trajectory.
+      const end=4000+Math.floor(t*(attractor.length-4000));
+      const a=rotation*PI/180, ca=cos(a),sa=sin(a);
+      function trace(start,color,width,opacity){
+        ctx.beginPath();
+        for(let i=start;i<end;i++){
+          const [x,y,z]=attractor[i];
+          ctx.lineTo(210+3.1*(x*ca+y*sa),124-z*2.42);
+        }
+        ctx.lineWidth=width;ctx.strokeStyle=color;ctx.globalAlpha=opacity;ctx.stroke();ctx.globalAlpha=1;
+      }
+      trace(0,document.documentElement.dataset.theme==="dark"?"#ffa579":"#d74216",.42,.65);
+      trace(end-140,ink,1.3,1);
+      const [x,y,z]=attractor[end-1];
+      dot(210+3.1*(x*ca+y*sa),124-z*2.42,2.4,ink);
     }]
   ];
   return {
     panels,
     landscapePair(){return pair || (pair=landscape());},
-    draw(canvas,index,t) {
+    draw(canvas,index,t,angle=0) {
+      rotation=angle;
       const ratio=Math.min(3,devicePixelRatio||1);
       const w=round(canvas.clientWidth*ratio);
       if(!w)return;

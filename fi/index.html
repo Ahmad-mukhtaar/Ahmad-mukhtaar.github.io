@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
   <title>Ahmad Awan — Tilastotieteilijä ja datatieteilijä</title>
   <meta name="description" content="Ahmad Awan, tilastotieteilijä ja datatieteilijä. Tutustu todennäköisyyteen ja epävarmuuteen matemaattisten animaatioiden avulla.">
   <link rel="canonical" href="https://ahmadawan.com/fi/">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://ahmadawan.com/fi/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ahmad Awan — Tilastotieteilijä ja datatieteilijä">
-  <meta property="og:description" content="Jossain järjestyksen ja satunnaisuuden välissä. Pidän matematiikasta, filosofiasta ja siitä, miltä Maa näyttää vähän kauempaa.">
+  <meta property="og:description" content="Jossain järjestyksen ja sattuman välissä. Pidän matematiikasta, filosofiasta ja siitä, miltä Maa näyttää vähän kauempaa.">
   <meta property="og:image" content="https://ahmadawan.com/share.jpg?v=personal1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,45 +23,32 @@
   <link rel="icon" href="../favicon.ico?v=tughra1" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" type="image/png" sizes="64x64" href="../tughra.png?v=1">
   <script src="../preferences.js?v=motion2"></script>
-  <link rel="stylesheet" href="../styles.css?v=motion2">
-  <script defer src="../studies.js?v=studies12"></script>
-  <script defer src="../site.js?v=motion2"></script>
-  <script defer src="../orbit.js?v=motion2"></script>
+  <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=atlas1">
+  <script defer src="../studies.js?v=atlas1"></script>
+  <script defer src="../site.js?v=atlas1"></script>
+  <script defer src="../orbit.js?v=atlas1"></script>
   <script defer src="../comparison.js"></script>
 </head>
 <body>
 <header id="top">
+  <a class="brand" href="#top" aria-label="Ahmad Awan"><img src="../tughra.png?v=1" width="64" height="64" alt=""></a>
   <nav aria-label="Päänavigointi">
-    <a class="motto" href="#notes">Hieman sattumaa ↓</a>
-    <a class="sar-link" href="#sar">Kaksi tapaa nähdä Maa ↓</a>
-    <a lang="en" href="../">English</a>
-    <a lang="fi" href="../fi/" aria-current="page">Suomi</a>
+    <a href="#slot">Matikka</a>
+    <a href="#orbit">Maa</a>
+    <a href="#notes">Poimintoja</a>
+    <a class="language" lang="en" hreflang="en" href="../" aria-label="In English">EN</a>
     <button id="theme" title="Tumma teema" aria-label="Tumma teema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a9 9 0 1 0 1 13A9 9 0 0 1 18 5Z"/></svg></button>
   </nav>
 </header>
 <main>
   <section class="intro">
-    <h1>Moi. <em>Mä oon Ahmad.</em></h1>
-    <p class="lead">Jossain järjestyksen ja satunnaisuuden välissä.</p>
+    <h1>Ahmad Awan<span>.</span></h1>
+    <p class="lead">Jossain järjestyksen ja sattuman välissä.</p>
     <p class="personal">Pidän matematiikasta, filosofiasta ja siitä, miltä Maa näyttää vähän kauempaa.</p>
     <div class="links">
-      <a href="https://www.linkedin.com/in/ahmadmukhtaar/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/Ahmad-mukhtaar" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-    </div>
-    <div id="slot">
-      <figure id="study" hidden>
-        <figcaption>
-          <span id="number"></span><span id="name"></span>
-          <div class="controls">
-            <button id="prev" title="Edellinen animaatio" aria-label="Edellinen animaatio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button id="pause" title="Keskeytä animaatio" aria-label="Keskeytä animaatio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
-            <button id="next" title="Seuraava animaatio" aria-label="Seuraava animaatio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <button id="expand" title="Suurenna animaatio" aria-label="Suurenna animaatio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
-          </div>
-        </figcaption>
-        <canvas width="840" height="260" role="img"></canvas>
-        <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Animaation eteneminen">
-      </figure>
+      <a href="https://github.com/Ahmad-mukhtaar" target="_blank" rel="noopener noreferrer">GitHub <svg class="external" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+      <a href="https://www.linkedin.com/in/ahmadmukhtaar/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="external" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
   </section>
   <div class="portrait">
@@ -78,12 +65,52 @@
     </picture>
     <span id="season" aria-hidden="true"></span>
     <button hidden id="satellite" aria-label="Tutki maapalloa" title="Tutki maapalloa"><canvas aria-hidden="true" width="480" height="480"></canvas></button>
-    <div class="orbit-controls">
-      <button hidden id="explore">Maisema ylhäältä <span aria-hidden="true">↗</span></button>
-      <button hidden id="orbit-toggle" type="button"></button>
-    </div>
+    <button hidden id="orbit-toggle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+  </div>
+  <div id="slot" tabindex="-1">
+    <figure id="study" hidden>
+      <figcaption>
+        <span id="number"></span><div class="picker">
+          <span id="name"></span>
+          <select id="choose-study" aria-label="Valitse animaatio"></select>
+        </div>
+        <div class="controls">
+          <button id="prev" title="Edellinen animaatio" aria-label="Edellinen animaatio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button id="pause" title="Keskeytä animaatio" aria-label="Keskeytä animaatio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+          <button id="next" title="Seuraava animaatio" aria-label="Seuraava animaatio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button id="expand" title="Suurenna animaatio" aria-label="Suurenna animaatio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+        </div>
+      </figcaption>
+      <div class="graph">
+        <canvas width="840" height="260" role="img"></canvas>
+        <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Animaation eteneminen">
+        <label id="rotation" hidden>Kierrä <input id="angle" type="range" min="-180" max="180" value="0"><output for="angle">0°</output></label>
+      </div>
+    </figure>
   </div>
 </main>
+<section id="orbit" aria-labelledby="orbit-title">
+  <div class="sky">
+    <div class="sky-copy">
+      <h2 id="orbit-title">Näkymä ylhäältä</h2>
+      <p>Seuraa tutkasatelliitin simuloitua kiertoa Maan ympäri tai vertaa kameran ja tutkan näkymiä maanpinnasta.</p>
+      <button hidden id="explore">Tutki kiertorataa <svg class="external" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
+      <a href="#sar">Vertaa optista kuvaa ja tutkakuvaa <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="planet">
+      <img src="../assets/europe.webp" loading="lazy" decoding="async" width="930" height="930" alt="Simuloitu näkymä maapallosta">
+      <canvas width="1100" height="1100" aria-hidden="true"></canvas>
+    </div>
+    <div class="sky-foot">
+      <a href="/awan-observatory/">Awan Observatory <svg class="external" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+      <div class="views">
+        <span aria-live="polite" id="location">Eurooppa</span>
+        <button id="west" aria-label="Edellinen näkymä">←</button>
+        <button id="east" aria-label="Seuraava näkymä">→</button>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="sar" tabindex="-1" aria-labelledby="sar-title">
   <div class="sar-heading">
     <h2 id="sar-title">Kaksi tapaa nähdä Maa</h2>
@@ -108,8 +135,8 @@
     <a href="#top">Takaisin ylös ↑</a>
   </div>
   <div class="note-nav" role="group" aria-label="Selaa kokoelmaa">
-    <button id="sayings" aria-pressed="true">Muistamisen arvoisia sanoja</button>
-    <button id="facts" aria-pressed="false">Tiesitkö?</button>
+    <button id="sayings" aria-pressed="true">Sitaatit</button>
+    <button id="facts" aria-pressed="false">Tietoja</button>
     <button id="stats" aria-pressed="false">Numeroina</button>
   </div>
   <div id="entry" aria-live="polite" aria-atomic="true">

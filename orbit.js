@@ -86,6 +86,26 @@
     });
     c.restore();
   }
+  // The regional plates are static illustrations, separate from the timed simulation.
+  const plate=$(".planet img"), arc=$(".planet canvas").getContext("2d");
+  const regions=[["europe","Europe","Eurooppa"],["asia","South Asia","Etelä-Aasia"],["america","North America","Pohjois-Amerikka"]];
+  const assets=new URL(".",plate.src);
+  let region=0;
+  function changeRegion(delta){
+    region=(region+delta+regions.length)%regions.length;
+    const [file,en,fi]=regions[region];
+    plate.src=new URL(file+".webp",assets).href;
+    $("#location").textContent=tr(en,fi);
+  }
+  $("#west").onclick=()=>changeRegion(-1);
+  $("#east").onclick=()=>changeRegion(1);
+  arc.save();
+  arc.translate(550,550);arc.rotate(.55);
+  arc.beginPath();arc.ellipse(0,0,610,264,0,.44,3.83);
+  arc.strokeStyle="#ffcf83c4";arc.lineWidth=1.6;arc.stroke();
+  arc.restore();
+  craft(arc,154,209,152,.43,.6);
+
   const sat=$("#satellite"),mini=sat.querySelector("canvas").getContext("2d");
   const modal=$("#earth"),globe=$("#globe"),ctx=globe.getContext("2d");
   const baseURL=new URL(".",document.currentScript.src);
@@ -345,7 +365,7 @@
     const label=stop?tr("Resume orbit","Jatka kiertoa"):tr("Pause orbit","Keskeytä kierto");
     orbitToggle.title=label;
     orbitToggle.setAttribute("aria-label",label);
-    orbitToggle.textContent=stop?"▶":"Ⅱ";
+    orbitToggle.querySelector("path").setAttribute("d",stop?"M7 4l12 8-12 8Z":"M9 5v14M15 5v14");
     miniature(0);
     schedule();
   }

@@ -58,7 +58,7 @@
     }
   ];
 
-  const canvas=$("canvas"), figure=$("#study"), dialog=$("dialog");
+  const canvas=$("#study canvas"), figure=$("#study"), dialog=$("dialog");
   const pause=$("#pause"), expand=$("#expand"), theme=$("#theme");
   function icon(button,label,path){
     button.title=label;
@@ -108,7 +108,7 @@
     $("#entry p").textContent=category==="sayings"?"“"+text+"”":text;
     $("#metric").textContent=value||"";
     source.hidden=!url;
-    if(url){source.href=url;source.textContent=by+" ↗";}
+    if(url){source.href=url;source.textContent=by+" ";source.append($(".links svg").cloneNode(true));}
     $("#math").hidden=!math;
     $("#math").open=false;
     $("#math p").textContent=math||"";
@@ -153,17 +153,27 @@
   let frame=0,last=0,dragging=false,visible=true;
   const count=studies.panels.length;
   const seek=$("#seek");
+  const picker=$("#choose-study"),angle=$("#angle");
+  studies.panels.forEach((p,i)=>picker.add(new Option(p[fi?1:0],String(i))));
+  picker.onchange=()=>select(Number(picker.value));
+
+  angle.oninput=()=>{
+    $("#rotation output").value=angle.value+"°";
+    draw();
+  };
   function draw(){
     seek.value=Math.round(progress*1000);
     seek.setAttribute("aria-valuetext",Math.round(progress*100)+"%");
-    studies.draw(canvas,index,progress);
+    studies.draw(canvas,index,progress,Number(angle.value));
   }
-  seek.onpointerdown=e=>{
-    seek.setPointerCapture(e.pointerId);
-    dragging=true;
-    schedule();
-  };
-  seek.onlostpointercapture=()=>{dragging=false;schedule();};
+  for(const slider of [seek,angle]){
+    slider.onpointerdown=e=>{
+      slider.setPointerCapture(e.pointerId);
+      dragging=true;
+      schedule();
+    };
+    slider.onlostpointercapture=()=>{dragging=false;schedule();};
+  }
   seek.oninput=()=>{
     // Seeking changes the playhead without changing the user's playback choice.
     progress=Number(seek.value)/1000;
@@ -174,7 +184,9 @@
     if(!paused && !reduced.matches)canvas.animate([{opacity:.18},{opacity:1}],{duration:380});
     progress=paused ? .72 : 0;
     const panel=studies.panels[index];
-    $("#number").textContent=String(index+1).padStart(2,"0");
+    picker.value=String(index);
+    $("#rotation").hidden=panel[0]!=="Lorenz attractor";
+    $("#number").textContent=tr("Study ","Tutkielma ")+String(index+1).padStart(2,"0")+" / "+count;
     $("#name").textContent=panel[fi?1:0];
     canvas.setAttribute("aria-label",panel[fi?3:2]);
     draw();
@@ -234,7 +246,7 @@
   dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
   document.addEventListener("keydown",e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
-    if(e.target===seek)return;
+    if(e.target.matches("input,select"))return;
     if(figure.contains(e.target)&&e.key.toLowerCase()==="e")zoom();
     if(dialog.open||figure.contains(e.target)){
       if(e.key==="ArrowLeft")select(index-1);
@@ -242,8 +254,15 @@
     }
   });
   $(".portrait").onclick=e=>{if(e.detail===3&&!e.target.closest("button")){select(count-1);zoom();}};
+
   root.classList.add("ready");
   expand.setAttribute("aria-keyshortcuts","E");
   figure.hidden=false;
-  select(0);updateTheme();motion(paused);choose(category);replay();
+  function showLorenz(){
+    select(count-1);
+    $("#slot").scrollIntoView();
+  }
+  window.addEventListener("hashchange",()=>{if(location.hash==="#lorenz")showLorenz();});
+  if(location.hash==="#lorenz")showLorenz();else select(0);
+  updateTheme();motion(paused);choose(category);replay();
 })();
